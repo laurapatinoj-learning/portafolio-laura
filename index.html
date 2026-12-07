@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alejandra Patiño Portfolio</title>
+<meta name="description" content="Portfolio of Laura Alejandra Patiño Jiménez: technical writer for payments and APIs. English, Spanish and Portuguese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#docs" data-i18n="skip">Skip to content</a>
+<div class="progreso" aria-hidden="true"><i id="barra"></i></div>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<header class="top" id="top">
+  <a class="marca" href="#inicio" aria-label="Alejandra Patiño"><svg viewBox="-100 -100 200 200" aria-hidden="true"><polygon id="marca-estrella" fill="#e8c35a" stroke="#45304a" stroke-width="9" stroke-linejoin="round"/></svg><b>AP</b></a>
+  <nav class="nav" aria-label="Pages">
+    <ul>
+      <li><a href="#inicio" data-tab="home" data-i18n="nav.home">Home</a></li>
+      <li><a href="#projects" data-tab="projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="#github" data-tab="github" data-i18n="nav.github">GitHub</a></li>
+      <li><a href="#design" data-tab="design" data-i18n="nav.design">Design</a></li>
+      <li><a href="#videos" data-tab="videos" data-i18n="nav.videos">Videos</a></li>
+      <li><a href="#contact" data-tab="contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="idiomas" role="group" aria-label="Language / Idioma / Idioma">
+    <button type="button" data-lang="en" aria-pressed="true" title="English" aria-label="English">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#c8344a"><rect y="0" width="30" height="2"/><rect y="4" width="30" height="2"/><rect y="8" width="30" height="2"/><rect y="12" width="30" height="2"/><rect y="16" width="30" height="2"/></g><rect width="13" height="10.5" fill="#2a3d7c"/><g fill="#fff"><circle cx="2.5" cy="2.2" r=".8"/><circle cx="6.5" cy="2.2" r=".8"/><circle cx="10.5" cy="2.2" r=".8"/><circle cx="4.5" cy="5.2" r=".8"/><circle cx="8.5" cy="5.2" r=".8"/><circle cx="2.5" cy="8.2" r=".8"/><circle cx="6.5" cy="8.2" r=".8"/><circle cx="10.5" cy="8.2" r=".8"/></g></svg><span>EN</span></button>
+    <button type="button" data-lang="es" aria-pressed="false" title="Español" aria-label="Español">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#f3c935"/><rect y="10" width="30" height="5" fill="#1f4aa0"/><rect y="15" width="30" height="5" fill="#cd2e3a"/></svg><span>ES</span></button>
+    <button type="button" data-lang="pt" aria-pressed="false" title="Português" aria-label="Português">
+      <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#1e9a54"/><polygon points="15,2.2 27.2,10 15,17.8 2.8,10" fill="#f6d435"/><circle cx="15" cy="10" r="4.4" fill="#27428f"/><path d="M10.9 9.2 Q15 8 19.2 11" stroke="#fff" stroke-width=".9" fill="none"/></svg><span>PT</span></button>
+  </div>
+</header>
+
+<main>
+<div class="tab" id="tab-home" data-tab="home" role="region" aria-label="Home">
+<!-- ============ PORTADA ============ -->
+<section class="hero" id="inicio" aria-labelledby="h-nombre">
+  <img class="hero-fondo" id="hero-fondo" src="assets/img/portada.jpg" width="1220" height="864" alt="" data-i18n-alt="hero.alt">
+  <div class="hero-velo" aria-hidden="true"></div>
+  <div class="wrap hero-cont">
+    <span class="etiqueta" data-i18n="hero.eyebrow">Portfolio | 2026</span>
+    <h1 id="h-nombre"><span class="l">Alejandra</span> <span class="l">Patiño</span></h1>
+    <p class="rol" aria-live="off"><span id="rol-texto"></span><i class="cursor" aria-hidden="true"></i></p>
+    <p class="lead" data-i18n="hero.lead">I turn payments processes and APIs into documentation that developers and support teams can follow on the first read.</p>
+    <div class="acciones">
+      <a class="btn" href="#docs" data-i18n="hero.cta1">Read the API guide</a>
+      <a class="btn claro" href="#resume" data-i18n="hero.cta2">Explore my résumé</a>
+      <button class="btn video" id="hero-video" type="button" data-i18n="hero.cta3">Watch the intro</button>
+    </div>
+    <dl class="stats">
+      <div><dt><span class="cuenta" data-to="4">0</span>+</dt><dd data-i18n="stat.1">years in payments operations and documentation</dd></div>
+      <div><dt><span class="cuenta" data-to="6">0</span></dt><dd data-i18n="stat.2">content authors led</dd></div>
+      <div><dt>C1</dt><dd data-i18n="stat.3">English · native Spanish</dd></div>
+    </dl>
+  </div>
+  <div class="lottie-estrella" id="lottie-estrella" role="img" aria-label="" tabindex="0"></div>
+</section>
+
+<!-- ============ CINTA DE HERRAMIENTAS ============ -->
+<div class="cinta" aria-hidden="true"><div class="cinta-pista" id="cinta"></div></div>
+
+<!-- ============ 01 DOCUMENTACIÓN ============ -->
+<section class="seccion noche" id="docs" aria-labelledby="t-docs">
+  <div class="wrap">
+    <header class="enc">
+      <h2 class="pildora" id="t-docs"><span class="num">01</span> <span data-i18n="docs.title">Technical documentation</span></h2>
+      <p data-i18n="docs.intro"></p>
+    </header>
+
+    <div class="visor-guia" id="guia" aria-label="API guide">
+      <div class="guia-barra">
+        <div>
+          <span class="etiqueta" data-i18n="guide.kicker"></span>
+          <h3 data-i18n="guide.title"></h3>
+        </div>
+        <div class="guia-acc">
+          <a class="mini" id="g-descarga" href="#" download data-i18n="guide.download"></a>
+          <button class="mini" id="g-full" type="button" aria-pressed="false" data-i18n="guide.full"></button>
+        </div>
+      </div>
+      <div class="guia-cuerpo">
+        <aside class="guia-lateral" aria-label="Steps">
+          <div class="progreso-guia"><div class="medidor"><i id="g-medidor"></i></div><small><b id="g-contador">1</b>/8 <span data-i18n="guide.visited"></span></small></div>
+          <ol id="g-pasos"></ol>
+        </aside>
+        <article class="guia-panel" id="g-panel" tabindex="-1" aria-live="polite"></article>
+      </div>
+      <div class="guia-pie">
+        <button class="mini" id="g-prev" type="button"></button>
+        <small id="g-nota" data-i18n="guide.abridged"></small>
+        <button class="mini oscuro" id="g-next" type="button"></button>
+      </div>
+    </div>
+
+    <div class="vid-slot" data-vid="api-flow" data-k="api"></div>
+
+    <div class="anat" id="anat">
+      <h3 class="sub" data-i18n="anat.title"></h3>
+      <p class="sub-p" data-i18n="anat.intro"></p>
+      <div class="anat-cuerpo">
+        <ol class="capas" id="capas"></ol>
+        <div class="anat-detalle tarjeta" id="anat-detalle" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 HOJA DE VIDA ============ -->
+<section class="seccion" id="resume" aria-labelledby="t-resume">
+  <div class="wrap">
+    <header class="enc">
+      <h2 class="pildora" id="t-resume"><span class="num">02</span> <span data-i18n="cv.title">Interactive résumé</span></h2>
+      <p data-i18n="cv.intro"></p>
+    </header>
+
+    <div class="perfil tarjeta">
+      <h3 data-i18n="cv.profile"></h3>
+      <p data-i18n="cv.profileText"></p>
+    </div>
+
+    <div class="vid-slot" data-vid="cv-reel" data-k="cv"></div>
+
+    <h3 class="sub" data-i18n="cv.timeline"></h3>
+    <div class="linea" id="linea" role="tablist" aria-label="Career timeline"></div>
+
+    <div class="filtros" id="cv-filtros" role="group" aria-label="Skills"></div>
+    <p class="contador-cv" id="cv-contador" aria-live="polite"></p>
+
+    <div class="cargo tarjeta" id="cargo" role="tabpanel" aria-live="polite"></div>
+
+    <div class="rejilla dos mt">
+      <div class="tarjeta" id="cv-edu"></div>
+      <div class="tarjeta" id="cv-idiomas"></div>
+    </div>
+    <p class="disp" data-i18n="cv.available"></p>
+  </div>
+</section>
+
+</div><!-- /tab home -->
+
+<div class="tab pagina" id="tab-projects" data-tab="projects" hidden>
+<!-- ============ 03 PROYECTOS ============ -->
+<section class="seccion rosa" id="projects" aria-labelledby="t-proj">
+  <div class="wrap">
+    <header class="enc">
+      <h2 class="pildora" id="t-proj"><span class="num">03</span> <span data-i18n="proj.title">Beyond documentation</span></h2>
+      <p data-i18n="proj.intro"></p>
+    </header>
+    <div class="filtros" id="proy-filtros" role="group" aria-label="Filter"></div>
+    <div class="proyectos" id="proy-lista"></div>
+  </div>
+</section>
+
+</div>
+<div class="tab pagina" id="tab-github" data-tab="github" hidden>
+<!-- ============ 04 GITHUB ============ -->
+<section class="seccion" id="github" aria-labelledby="t-gh">
+  <div class="wrap">
+    <header class="enc">
+      <h2 class="pildora" id="t-gh"><span class="num">04</span> <span data-i18n="gh.title">Code on GitHub</span></h2>
+      <p data-i18n="gh.intro"></p>
+    </header>
+    <p class="estado-gh" id="gh-estado" role="status"></p>
+    <div class="gh-lista" id="gh-lista"></div>
+  </div>
+</section>
+
+</div>
+<div class="tab pagina" id="tab-design" data-tab="design" hidden>
+<!-- ============ 05 DISEÑO (CANVA) ============ -->
+<section class="seccion rosa" id="design" aria-labelledby="t-des">
+  <div class="wrap">
+    <header class="enc">
+      <h2 class="pildora" id="t-des"><span class="num">05</span> <span data-i18n="des.title">Visual design</span></h2>
+      <p data-i18n="des.intro"></p>
+    </header>
+    <div class="canva-lista" id="canva-lista"></div>
+    <div class="tarjeta incrustar">
+      <h3 data-i18n="des.embedTitle"></h3>
+      <p data-i18n="des.embedText"></p>
+      <form id="f-canva">
+        <label for="i-canva" class="etiqueta" data-i18n="des.label"></label>
+        <input id="i-canva" type="url" placeholder="https://www.canva.com/design/…/view" required>
+        <button class="btn" type="submit" data-i18n="des.show"></button>
+      </form>
+      <div class="visor-canva" id="visor" aria-live="polite" data-i18n="des.empty"></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="tab pagina" id="tab-videos" data-tab="videos" hidden>
+<!-- ============ 06 VIDEOS (REMOTION) ============ -->
+<section class="seccion noche" id="videos" aria-labelledby="t-vid">
+  <div class="wrap">
+    <header class="enc">
+      <h2 class="pildora" id="t-vid"><span class="num">06</span> <span data-i18n="vid.title">Motion graphics</span></h2>
+      <p data-i18n="vid.intro"></p>
+    </header>
+    <div class="videos" id="vid-lista"></div>
+    <p class="vid-nota" data-i18n="vid.made"></p>
+  </div>
+</section>
+</div>
+<div class="tab pagina" id="tab-contact" data-tab="contact" hidden>
+<!-- ============ CIERRE ============ -->
+<section class="cierre" id="contact" aria-labelledby="t-end">
+  <svg class="dec" style="left:8%;top:40px;width:90px" viewBox="-100 -100 200 200" aria-hidden="true"><polygon id="peg-mostaza" fill="#e8c35a" stroke="#45304a" stroke-width="6" stroke-linejoin="round"/></svg>
+  <svg class="dec" style="right:10%;bottom:90px;width:70px" viewBox="-100 -100 200 200" aria-hidden="true"><polygon id="peg-menta" fill="#bfe8d3" stroke="#45304a" stroke-width="6" stroke-linejoin="round"/></svg>
+  <div class="ola" aria-hidden="true"></div>
+  <div class="wrap caja">
+    <h2 id="t-end" data-i18n="end.title">Thank you!</h2>
+    <p class="fin-p" data-i18n="end.text"></p>
+    <div class="contacto">
+      <a class="btn" id="c-correo" href="#" data-i18n="end.mail"></a>
+      <a class="btn claro" id="c-linkedin" href="#" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="fin-correo" id="c-texto"></p>
+  </div>
+</section>
+</div>
+</main>
+
+<dialog class="vid-modal" id="vid-modal" aria-label="Video">
+  <button class="vid-cerrar" id="vid-cerrar" type="button" aria-label="Close">×</button>
+  <div id="vid-modal-cuerpo"></div>
+</dialog>
+<footer class="pie" data-i18n="footer"></footer>
+
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/lottie_light.min.js"></script>
+<script src="assets/js/lottie-star.js"></script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

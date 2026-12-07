@@ -1,0 +1,269 @@
+{
+  "info": {
+    "name": "Stripe Payments API Guide - Card Payments",
+    "description": "Companion collection for the Stripe Payments API Guide. Sandbox (test mode) only. Set the secret_key collection variable to your own sk_test_ key. Do not export or share the collection with a key stored in it.\n\nRun the requests in order: 1 to 8.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      { "key": "username", "value": "{{secret_key}}", "type": "string" },
+      { "key": "password", "value": "", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://api.stripe.com" },
+    { "key": "secret_key", "value": "" },
+    { "key": "payment_intent_id", "value": "" },
+    { "key": "charge_id", "value": "" },
+    { "key": "declined_payment_intent_id", "value": "" },
+    { "key": "idempotency_key", "value": "" },
+    { "key": "idempotent_pi_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Create PaymentIntent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('PaymentIntent is waiting for a payment method', () => pm.expect(body.status).to.eql('requires_payment_method'));",
+              "pm.test('Request ran in sandbox (livemode is false)', () => pm.expect(body.livemode).to.eql(false));",
+              "pm.collectionVariables.set('payment_intent_id', body.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "amount", "value": "2000", "type": "text" },
+            { "key": "currency", "value": "usd", "type": "text" },
+            { "key": "automatic_payment_methods[enabled]", "value": "true", "type": "text" }
+          ]
+        },
+        "url": { "raw": "{{base_url}}/v1/payment_intents", "host": ["{{base_url}}"], "path": ["v1", "payment_intents"] }
+      }
+    },
+    {
+      "name": "2. Confirm PaymentIntent (success)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Payment succeeded', () => pm.expect(body.status).to.eql('succeeded'));",
+              "pm.test('Full amount received', () => pm.expect(body.amount_received).to.eql(2000));",
+              "pm.test('A charge was created', () => pm.expect(body.latest_charge).to.be.a('string'));",
+              "pm.collectionVariables.set('charge_id', body.latest_charge);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "payment_method", "value": "pm_card_visa", "type": "text" },
+            { "key": "return_url", "value": "https://www.example.com", "type": "text" }
+          ]
+        },
+        "url": { "raw": "{{base_url}}/v1/payment_intents/{{payment_intent_id}}/confirm", "host": ["{{base_url}}"], "path": ["v1", "payment_intents", "{{payment_intent_id}}", "confirm"] }
+      }
+    },
+    {
+      "name": "3. Create PaymentIntent (for the decline test)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('declined_payment_intent_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "amount", "value": "2000", "type": "text" },
+            { "key": "currency", "value": "usd", "type": "text" },
+            { "key": "automatic_payment_methods[enabled]", "value": "true", "type": "text" }
+          ]
+        },
+        "url": { "raw": "{{base_url}}/v1/payment_intents", "host": ["{{base_url}}"], "path": ["v1", "payment_intents"] }
+      }
+    },
+    {
+      "name": "4. Confirm PaymentIntent (declined: insufficient funds)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 402', () => pm.response.to.have.status(402));",
+              "const err = pm.response.json().error;",
+              "pm.test('Error type is card_error', () => pm.expect(err.type).to.eql('card_error'));",
+              "pm.test('Error code is card_declined', () => pm.expect(err.code).to.eql('card_declined'));",
+              "pm.test('Decline code is insufficient_funds', () => pm.expect(err.decline_code).to.eql('insufficient_funds'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "payment_method", "value": "pm_card_visa_chargeDeclinedInsufficientFunds", "type": "text" },
+            { "key": "return_url", "value": "https://www.example.com", "type": "text" }
+          ]
+        },
+        "url": { "raw": "{{base_url}}/v1/payment_intents/{{declined_payment_intent_id}}/confirm", "host": ["{{base_url}}"], "path": ["v1", "payment_intents", "{{declined_payment_intent_id}}", "confirm"] }
+      }
+    },
+    {
+      "name": "5. Retrieve the declined PaymentIntent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('PaymentIntent returned to requires_payment_method', () => pm.expect(body.status).to.eql('requires_payment_method'));",
+              "pm.test('last_payment_error is recorded', () => pm.expect(body.last_payment_error).to.be.an('object'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{base_url}}/v1/payment_intents/{{declined_payment_intent_id}}", "host": ["{{base_url}}"], "path": ["v1", "payment_intents", "{{declined_payment_intent_id}}"] }
+      }
+    },
+    {
+      "name": "6. Create refund (partial, 1000 of 2000)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Refund succeeded', () => pm.expect(body.status).to.eql('succeeded'));",
+              "pm.test('Refunded amount is 1000', () => pm.expect(body.amount).to.eql(1000));",
+              "pm.test('Refund belongs to the payment', () => pm.expect(body.payment_intent).to.eql(pm.collectionVariables.get('payment_intent_id')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "payment_intent", "value": "{{payment_intent_id}}", "type": "text" },
+            { "key": "amount", "value": "1000", "type": "text" },
+            { "key": "reason", "value": "requested_by_customer", "type": "text" }
+          ]
+        },
+        "url": { "raw": "{{base_url}}/v1/refunds", "host": ["{{base_url}}"], "path": ["v1", "refunds"] }
+      }
+    },
+    {
+      "name": "7. Idempotent create (first request)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('idempotency_key', pm.variables.replaceIn('{{$guid}}'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('This is not a replay', () => pm.expect(pm.response.headers.get('Idempotent-Replayed')).to.be.null);",
+              "pm.collectionVariables.set('idempotent_pi_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Idempotency-Key", "value": "{{idempotency_key}}", "type": "text" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "amount", "value": "2000", "type": "text" },
+            { "key": "currency", "value": "usd", "type": "text" },
+            { "key": "automatic_payment_methods[enabled]", "value": "true", "type": "text" }
+          ]
+        },
+        "url": { "raw": "{{base_url}}/v1/payment_intents", "host": ["{{base_url}}"], "path": ["v1", "payment_intents"] }
+      }
+    },
+    {
+      "name": "8. Idempotent create (replay with the same key)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Response is a replay', () => pm.expect(pm.response.headers.get('Idempotent-Replayed')).to.eql('true'));",
+              "pm.test('Same PaymentIntent returned, no duplicate created', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('idempotent_pi_id')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Idempotency-Key", "value": "{{idempotency_key}}", "type": "text" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "amount", "value": "2000", "type": "text" },
+            { "key": "currency", "value": "usd", "type": "text" },
+            { "key": "automatic_payment_methods[enabled]", "value": "true", "type": "text" }
+          ]
+        },
+        "url": { "raw": "{{base_url}}/v1/payment_intents", "host": ["{{base_url}}"], "path": ["v1", "payment_intents"] }
+      }
+    }
+  ]
+}
